@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F5EF"/>
+      <stop offset="100%" stop-color="#E0EFFF"/>
+    </linearGradient>
+    <linearGradient id="tileGrad" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#6EA3FF"/>
+      <stop offset="100%" stop-color="#3B74EE"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4AE3A8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3B74EE" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed safe background for Android Maskable / Adaptive icons -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGrad)"/>
+
+  <!-- Centered within 80% safe zone (scale ~0.78 around 256,256) -->
+  <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+    <g filter="url(#softShadow)">
+      <path
+        d="M256 88 C294 114 344 128 386 134 C397 136 404 146 404 157 L404 248 C404 338 336 400 264 426 C259 428 253 428 248 426 C176 400 108 338 108 248 L108 157 C108 146 115 136 126 134 C168 128 218 114 256 88 Z"
+        fill="url(#tileGrad)"
+      />
+      <path
+        d="M256 104 C290 127 334 140 374 146 C382 147 388 154 388 162 L388 246 C388 326 328 383 256 410 C184 383 124 326 124 246 L124 162 C124 154 130 147 138 146 C178 140 222 127 256 104 Z"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-opacity="0.34"
+        stroke-width="10"
+      />
+    </g>
+
+    <path
+      d="M192 258 L236 302 L326 208"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="34"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <circle cx="382" cy="134" r="46" fill="url(#mintGrad)"/>
+    <circle cx="382" cy="134" r="40" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5"/>
+    <path
+      d="M382 114 L382 154 M362 134 L402 134"
+      stroke="#FFFFFF"
+      stroke-width="11"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

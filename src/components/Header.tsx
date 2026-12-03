@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { AuthUserSummary, UserSettings } from "@/types/item";
 import { formatCompactRupiah, formatRupiah } from "@/utils/format";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 
 interface HeaderProps {
   user: AuthUserSummary;
@@ -76,13 +77,22 @@ export function Header({
 
             {/* Quick Summary Pills on Desktop */}
             <div className="hidden items-center gap-2.5 xl:flex">
-              <div className="clay-badge bg-[#DDF6EC] px-3.5 py-1.5 text-xs text-emerald-900">
+              <motion.div
+                key={`saved-${savedMoneyTotal}`}
+                initial={{ scale: 0.96 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                className="clay-badge bg-[#DDF6EC] px-3.5 py-1.5 text-xs text-emerald-900"
+              >
                 <Wallet className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2.5} />
                 <span>Terselamatkan:</span>
-                <strong className="tabular-nums font-extrabold">
-                  {formatCompactRupiah(savedMoneyTotal)}
-                </strong>
-              </div>
+                <AnimatedNumber
+                  value={savedMoneyTotal}
+                  format={formatCompactRupiah}
+                  durationMs={520}
+                  className="tabular-nums font-extrabold"
+                />
+              </motion.div>
               <div className="clay-badge bg-[#E0EFFF] px-3 py-1.5 text-xs text-blue-900">
                 <span className="tabular-nums font-extrabold">{ownedCount}</span>
                 <span>Koleksi</span>
@@ -126,14 +136,14 @@ export function Header({
                 )}
               </motion.button>
 
-              {/* Primary Puffy CTA: + Tambah Barang */}
+              {/* Primary Puffy CTA: + Tambah Barang (Desktop/Tablet, di mobile tersedia di Bottom Bar) */}
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={onOpenAddModal}
-                className="clay-button clay-button-primary px-3.5 py-2.5 text-xs sm:px-5 sm:py-2.5 sm:text-sm"
+                className="clay-button clay-button-primary hidden px-4 py-2.5 text-sm md:inline-flex lg:px-5"
               >
-                <Plus className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.75} />
+                <Plus className="h-5 w-5" strokeWidth={2.75} />
                 <span>Tambah Barang</span>
               </motion.button>
             </div>
@@ -144,9 +154,12 @@ export function Header({
             <div className="flex items-center gap-1.5 text-emerald-800">
               <Wallet className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2.5} />
               <span className="font-semibold">Terselamatkan:</span>
-              <span className="tabular-nums font-extrabold">
-                {formatRupiah(savedMoneyTotal)}
-              </span>
+              <AnimatedNumber
+                value={savedMoneyTotal}
+                format={formatRupiah}
+                durationMs={520}
+                className="tabular-nums font-extrabold"
+              />
             </div>
             <div className="text-[11px] font-bold text-slate-500 tabular-nums">
               {ownedCount} Koleksi · {wishlistCount} Masa Tunggu

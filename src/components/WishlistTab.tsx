@@ -160,10 +160,11 @@ export function WishlistTab({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {sortedWishlist.map((item) => (
+          {sortedWishlist.map((item, idx) => (
             <WishlistItemCard
               key={item.id}
               item={item}
+              staggerIndex={idx}
               hourlyRate={hourlyRate}
               nowMs={nowMs}
               ownedInSameCategoryCount={

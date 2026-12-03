@@ -24,6 +24,7 @@ import {
   formatWorkHours,
   getDaysSince,
 } from "@/utils/format";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 
 interface EvaluationTabProps {
   ownedItems: Item[];
@@ -111,7 +112,12 @@ export function EvaluationTab({
             </h2>
 
             <div className="font-[var(--font-display)] text-4xl font-black tracking-tight text-emerald-900 tabular-nums sm:text-5xl">
-              {formatRupiah(totalSavedMoney)}
+              <AnimatedNumber
+                value={totalSavedMoney}
+                format={formatRupiah}
+                durationMs={700}
+                animateOnMount
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-bold text-emerald-900/85 sm:text-sm">
@@ -140,7 +146,12 @@ export function EvaluationTab({
                 Total Aset Koleksi
               </div>
               <div className="mt-1.5 text-base font-black text-slate-800 tabular-nums sm:text-lg">
-                {formatRupiah(totalOwnedValue)}
+                <AnimatedNumber
+                  value={totalOwnedValue}
+                  format={formatRupiah}
+                  durationMs={580}
+                  animateOnMount
+                />
               </div>
               <div className="mt-0.5 text-[11px] font-semibold text-slate-500 tabular-nums">
                 {ownedItems.length} barang dimiliki
@@ -345,12 +356,13 @@ export function EvaluationTab({
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-            {savedMoneyItems.map((item) => {
+            {savedMoneyItems.map((item, idx) => {
               const catStyle = CATEGORY_STYLE_MAP[item.category];
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-2xl bg-[#F4FBF7] p-4 shadow-[inset_3px_3px_7px_rgba(74,160,126,0.16),inset_-3px_-3px_7px_rgba(255,255,255,0.92)]"
+                  style={{ animationDelay: `${Math.min(idx * 35, 180)}ms` }}
+                  className="clay-stagger-item flex flex-col justify-between rounded-2xl bg-[#F4FBF7] p-4 shadow-[inset_3px_3px_7px_rgba(74,160,126,0.16),inset_-3px_-3px_7px_rgba(255,255,255,0.92)]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">

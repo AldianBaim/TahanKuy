@@ -17,15 +17,18 @@ import {
   formatRupiah,
   getDaysSince,
 } from "@/utils/format";
+import { AnimatedNumber } from "@/components/AnimatedNumber";
 
 interface OwnedItemCardProps {
   item: Item;
+  staggerIndex?: number;
   onIncrementUsage: (item: Item) => void;
   onSelectDetail: (item: Item) => void;
 }
 
 export const OwnedItemCard = memo(function OwnedItemCard({
   item,
+  staggerIndex = 0,
   onIncrementUsage,
   onSelectDetail,
 }: OwnedItemCardProps) {
@@ -41,7 +44,10 @@ export const OwnedItemCard = memo(function OwnedItemCard({
   };
 
   return (
-    <article className="clay-card clay-card-interactive flex flex-col justify-between p-4">
+    <article
+      style={{ animationDelay: `${Math.min(staggerIndex * 30, 180)}ms` }}
+      className="clay-card clay-card-interactive clay-stagger-item flex flex-col justify-between p-4"
+    >
       <div>
         {/* Image Frame */}
         <div className="relative mb-3.5">
@@ -126,7 +132,11 @@ export const OwnedItemCard = memo(function OwnedItemCard({
               Cost / Use
             </div>
             <div className="mt-0.5 text-sm font-extrabold text-blue-700 tabular-nums">
-              {formatRupiah(costPerUse)}
+              <AnimatedNumber
+                value={costPerUse}
+                format={formatRupiah}
+                durationMs={360}
+              />
             </div>
           </div>
         </div>
@@ -135,13 +145,29 @@ export const OwnedItemCard = memo(function OwnedItemCard({
       {/* Footer Actions: Usage Count + Quick "+1 Dipakai" Bouncy Clay Button */}
       <div className="mt-4 flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#E0EFFF] text-blue-700 shadow-inner">
+          <motion.div
+            key={`icon-${popKey}`}
+            animate={
+              popKey > 0
+                ? { rotate: [0, -18, 18, 0], scale: [1, 1.18, 0.94, 1] }
+                : undefined
+            }
+            transition={{ duration: 0.36, ease: "easeOut" }}
+            className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#E0EFFF] text-blue-700 shadow-inner"
+          >
             <Repeat className="h-3.5 w-3.5" strokeWidth={2.5} />
-          </div>
+          </motion.div>
           <div>
-            <span className="tabular-nums text-sm font-black text-slate-800">
+            <motion.span
+              key={`cnt-${popKey}`}
+              animate={
+                popKey > 0 ? { scale: [1, 1.32, 0.9, 1.06, 1] } : undefined
+              }
+              transition={{ duration: 0.38, ease: "easeOut" }}
+              className="inline-block tabular-nums text-sm font-black text-slate-800"
+            >
               {item.usage_count}x
-            </span>{" "}
+            </motion.span>{" "}
             <span className="font-semibold text-slate-500">dipakai</span>
           </div>
         </div>

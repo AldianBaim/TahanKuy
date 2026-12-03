@@ -95,7 +95,7 @@ export function PwaManager() {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-md sm:right-6 sm:left-auto">
+    <div className="fixed right-4 bottom-24 left-4 z-40 mx-auto max-w-md md:right-6 md:bottom-6 md:left-auto">
       <div className="clay-card-blue flex items-center justify-between gap-3 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/85 text-blue-600 shadow-sm">

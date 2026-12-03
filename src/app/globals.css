@@ -350,6 +350,8 @@ body {
 }
 
 .clay-progress-fill-peach {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   width: 100%;
   border-radius: 9999px;
@@ -360,6 +362,8 @@ body {
 }
 
 .clay-progress-fill-mint {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   width: 100%;
   border-radius: 9999px;
@@ -367,6 +371,90 @@ body {
   box-shadow:
     inset 2px 2px 4px rgba(255, 255, 255, 0.55),
     inset -2px -2px 4px rgba(6, 120, 82, 0.3);
+}
+
+.clay-progress-fill-peach::after,
+.clay-progress-fill-mint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-130%, 0, 0);
+  animation: clay-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   GPU MICRO-ANIMATIONS (Stagger, Shimmer, Float, Jelly)
+   ========================================================================== */
+@keyframes clay-shimmer {
+  0% {
+    transform: translate3d(-130%, 0, 0);
+  }
+  55%,
+  100% {
+    transform: translate3d(290%, 0, 0);
+  }
+}
+
+@keyframes clay-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes clay-soft-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes clay-hourglass-tilt {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  85% {
+    transform: rotate(180deg);
+  }
+}
+
+.clay-stagger-item {
+  animation: clay-card-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.clay-float-gentle {
+  animation: clay-soft-float 3.2s ease-in-out infinite;
+}
+
+.clay-hourglass-alive {
+  animation: clay-hourglass-tilt 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay-progress-fill-peach::after,
+  .clay-progress-fill-mint::after,
+  .clay-stagger-item,
+  .clay-float-gentle,
+  .clay-hourglass-alive {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================

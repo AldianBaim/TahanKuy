@@ -170,22 +170,25 @@ export function ItemDetailModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5">
+      <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-5">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
           className="fixed inset-0 bg-slate-900/35 backdrop-blur-sm"
         />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 12 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-          className="clay-card relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto p-5 sm:p-7"
+          initial={{ opacity: 0, y: 48, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 36, scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+          className="clay-card relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] rounded-b-none px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:rounded-[1.75rem] sm:p-7"
         >
+          {/* Mobile Bottom Sheet Handle */}
+          <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-300/80 sm:hidden" />
           <div className="flex items-center justify-between gap-3">
             <span
               className={`clay-badge px-3 py-1 text-xs ${catStyle.bg} ${catStyle.text}`}

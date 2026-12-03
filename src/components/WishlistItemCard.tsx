@@ -1,7 +1,7 @@
 "use client";
 
-import { memo } from "react";
-import { motion } from "framer-motion";
+import { memo, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
   Clock,
@@ -25,6 +25,7 @@ import {
 
 interface WishlistItemCardProps {
   item: Item;
+  staggerIndex?: number;
   hourlyRate: number;
   nowMs: number;
   ownedInSameCategoryCount: number;
@@ -36,6 +37,7 @@ interface WishlistItemCardProps {
 
 export const WishlistItemCard = memo(function WishlistItemCard({
   item,
+  staggerIndex = 0,
   hourlyRate,
   nowMs,
   ownedInSameCategoryCount,
@@ -44,6 +46,25 @@ export const WishlistItemCard = memo(function WishlistItemCard({
   onEditItem,
   onDeleteItem,
 }: WishlistItemCardProps) {
+  const [lockShakeKey, setLockShakeKey] = useState(0);
+  const [showLockHint, setShowLockHint] = useState(false);
+  const hintTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
+    };
+  }, []);
+
+  const handleLockedClick = () => {
+    setLockShakeKey((prev) => prev + 1);
+    setShowLockHint(true);
+    if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = window.setTimeout(() => {
+      setShowLockHint(false);
+    }, 2200);
+  };
+
   const cooldown = getCooldownStatus(
     item.created_at,
     item.unlock_date,
@@ -55,7 +76,8 @@ export const WishlistItemCard = memo(function WishlistItemCard({
 
   return (
     <article
-      className={`flex flex-col justify-between p-5 ${
+      style={{ animationDelay: `${Math.min(staggerIndex * 35, 180)}ms` }}
+      className={`clay-stagger-item flex flex-col justify-between p-5 ${
         cooldown.isUnlocked ? "clay-card-mint" : "clay-card"
       }`}
     >
@@ -65,7 +87,7 @@ export const WishlistItemCard = memo(function WishlistItemCard({
           <span
             className={`clay-badge px-3 py-1 text-[11px] ${
               cooldown.isUnlocked
-                ? "bg-emerald-600 text-white"
+                ? "clay-float-gentle bg-emerald-600 text-white"
                 : "bg-[#FDEBD3] text-amber-900"
             }`}
           >
@@ -76,7 +98,10 @@ export const WishlistItemCard = memo(function WishlistItemCard({
               </>
             ) : (
               <>
-                <Hourglass className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <Hourglass
+                  className="clay-hourglass-alive h-3.5 w-3.5"
+                  strokeWidth={2.5}
+                />
                 Masa Tunggu {item.cooldown_days} Hari
               </>
             )}
@@ -226,14 +251,48 @@ export const WishlistItemCard = memo(function WishlistItemCard({
           </>
         ) : (
           <>
-            <button
-              type="button"
-              disabled
-              className="clay-button clay-button-locked w-full px-4 py-3 text-xs sm:text-sm"
-            >
-              <Lock className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-              <span className="truncate">{cooldown.remainingLabel}</span>
-            </button>
+            <div className="space-y-1.5">
+              <motion.button
+                key={`lock-${lockShakeKey}`}
+                type="button"
+                aria-disabled="true"
+                onClick={handleLockedClick}
+                animate={
+                  lockShakeKey > 0
+                    ? { x: [0, -7, 7, -5, 5, -2, 0] }
+                    : undefined
+                }
+                transition={{ duration: 0.42, ease: "easeInOut" }}
+                className="clay-button clay-button-locked w-full px-4 py-3 text-xs sm:text-sm"
+              >
+                <motion.span
+                  animate={
+                    lockShakeKey > 0
+                      ? { rotate: [0, -18, 18, -12, 12, 0] }
+                      : undefined
+                  }
+                  transition={{ duration: 0.42 }}
+                  className="inline-flex shrink-0"
+                >
+                  <Lock className="h-4 w-4" strokeWidth={2.5} />
+                </motion.span>
+                <span className="truncate">{cooldown.remainingLabel}</span>
+              </motion.button>
+
+              <AnimatePresence>
+                {showLockHint && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="text-center text-[11px] font-bold text-amber-800"
+                  >
+                    Sabar dulu ya, masa tunggu belum selesai!
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
 
             <motion.button
               type="button"

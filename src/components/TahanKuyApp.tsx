@@ -32,6 +32,7 @@ import { EvaluationTab } from "@/components/EvaluationTab";
 import { AddItemModal } from "@/components/AddItemModal";
 import { SettingsModal } from "@/components/SettingsModal";
 import { ItemDetailModal } from "@/components/ItemDetailModal";
+import { ConfettiBurst } from "@/components/ConfettiBurst";
 
 interface ToastMessage {
   id: number;
@@ -59,6 +60,7 @@ export function TahanKuyApp() {
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [selectedOwnedItem, setSelectedOwnedItem] = useState<Item | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [confettiKey, setConfettiKey] = useState(0);
 
   const showToast = useCallback(
     (text: string, tone: ToastMessage["tone"] = "mint") => {
@@ -247,6 +249,7 @@ export function TahanKuyApp() {
   // Wishlist -> Batal Beli -> Selamatkan Uang
   const handleCancelSaveMoney = useCallback(
     async (item: Item) => {
+      setConfettiKey((prev) => prev + 1);
       setItems((prev) =>
         prev.map((it) =>
           it.id === item.id ? { ...it, status: "saved_money" } : it
@@ -377,7 +380,7 @@ export function TahanKuyApp() {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-28 md:pb-16">
       <Header
         user={user}
         settings={settings}
@@ -392,7 +395,9 @@ export function TahanKuyApp() {
         onOpenSettingsModal={() => setSettingsModalOpen(true)}
       />
 
+      {/* Desktop / Tablet Top Tab Bar */}
       <TabNavigation
+        variant="desktop"
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         ownedCount={ownedItems.length}
@@ -401,7 +406,7 @@ export function TahanKuyApp() {
         savedCount={savedMoneyItems.length}
       />
 
-      <main className="mx-auto mt-5 max-w-7xl px-4 sm:mt-6 sm:px-6 lg:px-8">
+      <main className="mx-auto mt-3 max-w-7xl px-4 sm:px-6 md:mt-5 lg:px-8">
         {isLoading ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {[1, 2, 3, 4].map((skeleton) => (
@@ -490,16 +495,34 @@ export function TahanKuyApp() {
         onDelete={handleDeleteItem}
       />
 
+      <ConfettiBurst triggerKey={confettiKey} />
+
+      {/* Mobile Only: Native-Style Floating Bottom Navigation Bar */}
+      <TabNavigation
+        variant="mobile"
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
+        onOpenAddModal={() =>
+          openAddModalWithStatus(
+            activeTab === "collection" ? "owned" : "wishlist"
+          )
+        }
+        ownedCount={ownedItems.length}
+        wishlistCount={wishlistItems.length}
+        readyToDecideCount={readyToDecideCount}
+        savedCount={savedMoneyItems.length}
+      />
+
       {/* Clay Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
             key={toast.id}
-            initial={{ opacity: 0, y: 40, scale: 0.92 }}
+            initial={{ opacity: 0, y: 24, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 420, damping: 24 }}
-            className="fixed right-4 bottom-5 left-4 z-50 mx-auto flex max-w-md justify-center sm:right-6 sm:left-auto"
+            exit={{ opacity: 0, y: 16, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 420, damping: 26 }}
+            className="fixed right-4 bottom-24 left-4 z-50 mx-auto flex max-w-md justify-center md:right-6 md:bottom-6 md:left-auto"
           >
             <div
               className={`flex items-center gap-2.5 px-5 py-3.5 text-xs font-extrabold sm:text-sm ${
